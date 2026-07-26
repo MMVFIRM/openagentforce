@@ -1,0 +1,17 @@
+fastapi>=0.128
+uvicorn>=0.48
+pydantic>=2.13
+sqlalchemy>=2.0
+httpx>=0.28
+jsonschema>=4.26
+cryptography>=46.0
+PyJWT[crypto]>=2.10
+protobuf>=5.28
+grpcio>=1.65
+fastavro>=1.9
+numpy>=1.26
+torch>=2.2
+scikit-learn>=1.5
+pytest>=8.0
+
+python-dotenv>=1.0

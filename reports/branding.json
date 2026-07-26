@@ -1,0 +1,15 @@
+{
+  "assistant": "Heisenberg",
+  "cognitive_engine": "Graph Cognitive Fabric",
+  "legacy_aliases_deprecated": true,
+  "legacy_assistant_api": "/api/assistant",
+  "legacy_cli": "cap",
+  "platform": "Cognitive Agent Platform",
+  "primary_assistant_api": "/api/heisenberg",
+  "primary_cli": [
+    "openagentforce",
+    "oaf"
+  ],
+  "product": "OpenAgentForce",
+  "version": "0.5.1"
+}

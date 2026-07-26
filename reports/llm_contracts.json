@@ -1,0 +1,49 @@
+{
+  "all_passed": true,
+  "assistant": "Heisenberg",
+  "checks": [
+    {
+      "name": "openai_responses_function_call_loop",
+      "passed": true
+    },
+    {
+      "name": "anthropic_tool_use_loop",
+      "passed": true
+    },
+    {
+      "name": "openai_empty_tool_connectivity_request",
+      "passed": true
+    },
+    {
+      "name": "anthropic_empty_tool_connectivity_request",
+      "passed": true
+    },
+    {
+      "name": "local_ollama_plaintext_loopback_only",
+      "passed": true
+    },
+    {
+      "name": "remote_compatible_endpoint_requires_https",
+      "passed": true
+    },
+    {
+      "name": "salesforce_write_preview_default",
+      "passed": true
+    },
+    {
+      "name": "salesforce_write_explicit_execution",
+      "passed": true
+    },
+    {
+      "name": "knowledge_evidence_checksum",
+      "passed": true
+    },
+    {
+      "name": "deployed_agent_discovery",
+      "passed": true
+    }
+  ],
+  "live_provider_tested": false,
+  "product": "OpenAgentForce",
+  "release": "0.5.1"
+}

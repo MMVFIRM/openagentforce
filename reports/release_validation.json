@@ -1,0 +1,63 @@
+{
+  "artifact_contains_credentials": false,
+  "assistant": "Heisenberg",
+  "branding": {
+    "cli_aliases": [
+      "openagentforce",
+      "oaf",
+      "cap"
+    ],
+    "heisenberg_route": true,
+    "legacy_assistant_route": true,
+    "legacy_route_deprecated": true
+  },
+  "clean_archive_tests": {
+    "checksums_verified": 107,
+    "passed": 31,
+    "total": 31
+  },
+  "cognitive_engine": "Graph Cognitive Fabric",
+  "first_run": {
+    "browser_setup": true,
+    "launcher": true,
+    "oauth_pkce": true,
+    "secure_init": true
+  },
+  "implementation_stub_scan": {
+    "note": "bare pass statements are exception class bodies or bounded exception handling, not stubs",
+    "todo_or_notimplemented_found": false
+  },
+  "live_salesforce_org_tested": false,
+  "llm": {
+    "contract_checks_passed": 10,
+    "contract_checks_total": 10,
+    "live_provider_tested": false,
+    "optional": true
+  },
+  "manifest_entries": 107,
+  "openapi_paths": 56,
+  "platform": "Cognitive Agent Platform",
+  "product": "OpenAgentForce",
+  "queen_checkpoint": {
+    "production_calibrated": false,
+    "training_domain": "synthetic Graph Cognitive Fabric benchmark",
+    "wired_into_product": true
+  },
+  "release": "openagentforce-v0.5.1",
+  "salesforce_contract_benchmark": {
+    "all_passed": true,
+    "passed": 12,
+    "total": 12
+  },
+  "source_tree_tests": {
+    "passed": 31,
+    "total": 31
+  },
+  "tests": {
+    "passed": 31,
+    "total": 31
+  },
+  "validation_scope": "local source tree, stateful mock Salesforce org, protocol-shaped LLM transports, OpenAPI branding and compatibility routes, and built-wheel package-data smoke test",
+  "version": "0.5.1",
+  "wheel_package_smoke": true
+}

@@ -1,0 +1,52 @@
+{
+  "name": "Cognitive Enterprise Agent",
+  "version": "0.2.0",
+  "engine": "cognitive",
+  "description": "Zero-LLM enterprise action agent with provenance-aware Swarm Queen coordination.",
+  "variables": [
+    {"name": "credit_limit", "type": "number", "default": 500.0},
+    {"name": "risk_score", "type": "number", "default": 0.0},
+    {"name": "fraud_score", "type": "number", "default": 0.0},
+    {"name": "contract_signed", "type": "boolean", "default": true},
+    {"name": "identity_verified", "type": "boolean", "default": true}
+  ],
+  "subagents": [
+    {"name": "sales", "description": "Sales follow-up and opportunity coordination.", "actions": ["schedule_followup", "human_review", "noop"], "policies": ["sales_identity"]},
+    {"name": "support", "description": "Cases, replacements, and customer recovery.", "actions": ["create_case", "replace_item", "human_review", "noop"], "policies": ["support_entitlement", "replacement_risk"]},
+    {"name": "billing", "description": "Credits, invoices, and billing evidence.", "actions": ["issue_credit", "explain_invoice", "human_review", "hold", "noop"], "policies": ["credit_limit", "invoice_evidence"]},
+    {"name": "contracts", "description": "Contract validation and provisioning.", "actions": ["provision_account", "hold", "human_review", "noop"], "policies": ["contract_activation"]},
+    {"name": "payments", "description": "Payment retries and failure recovery.", "actions": ["retry_payment", "hold", "human_review", "noop"], "policies": ["payment_retry"]},
+    {"name": "account_admin", "description": "Identity merges and subscription administration.", "actions": ["merge_identity", "cancel_subscription", "human_review", "hold", "noop"], "policies": ["identity_merge", "contract_activation"]}
+  ],
+  "actions": [
+    {"name": "schedule_followup", "connector": "sales", "operation": "schedule_followup", "input_schema": {"type": "object", "required": ["entity_id"], "properties": {"entity_id": {}, "due": {"type": ["string", "null"]}}}, "policies": ["sales_identity"]},
+    {"name": "create_case", "connector": "support", "operation": "create_case", "input_schema": {"type": "object", "required": ["entity_id"], "properties": {"entity_id": {}, "summary": {"type": "string"}}}, "policies": ["support_entitlement"]},
+    {"name": "replace_item", "connector": "support", "operation": "replace_item", "input_schema": {"type": "object", "required": ["entity_id"], "properties": {"entity_id": {}, "item_id": {}}}, "policies": ["replacement_risk"]},
+    {"name": "issue_credit", "connector": "billing", "operation": "issue_credit", "input_schema": {"type": "object", "required": ["entity_id", "amount"], "properties": {"entity_id": {}, "amount": {"type": "number"}, "amount_bucket": {"type": "integer"}}}, "policies": ["credit_limit"], "compensation": "reverse_credit", "compensation_spec": {"name": "reverse_credit", "connector": "billing", "operation": "reverse_credit", "input_schema": {"type": "object"}}},
+    {"name": "reverse_credit", "connector": "billing", "operation": "reverse_credit", "input_schema": {"type": "object", "required": ["entity_id"], "properties": {"entity_id": {}}}},
+    {"name": "explain_invoice", "connector": "billing", "operation": "explain_invoice", "input_schema": {"type": "object", "required": ["entity_id"], "properties": {"entity_id": {}}}, "policies": ["invoice_evidence"]},
+    {"name": "provision_account", "connector": "contracts", "operation": "provision_account", "input_schema": {"type": "object", "required": ["entity_id"], "properties": {"entity_id": {}, "product": {"type": "string"}}}, "policies": ["contract_activation"], "compensation": "revoke_access", "compensation_spec": {"name": "revoke_access", "connector": "contracts", "operation": "revoke_access", "input_schema": {"type": "object"}}},
+    {"name": "revoke_access", "connector": "contracts", "operation": "revoke_access", "input_schema": {"type": "object", "required": ["entity_id"], "properties": {"entity_id": {}}}},
+    {"name": "hold", "connector": "system", "operation": "hold", "input_schema": {"type": "object", "properties": {"entity_id": {}, "reason": {"type": "string"}}}},
+    {"name": "retry_payment", "connector": "payments", "operation": "retry_payment", "input_schema": {"type": "object", "required": ["entity_id"], "properties": {"entity_id": {}, "attempt": {"type": "integer"}}}, "policies": ["payment_retry"]},
+    {"name": "merge_identity", "connector": "account_admin", "operation": "merge_identity", "input_schema": {"type": "object", "required": ["entity_id"], "properties": {"entity_id": {}, "duplicate_id": {}}}, "policies": ["identity_merge"]},
+    {"name": "cancel_subscription", "connector": "account_admin", "operation": "cancel_subscription", "input_schema": {"type": "object", "required": ["entity_id"], "properties": {"entity_id": {}}}, "policies": ["contract_activation"], "compensation": "restore_subscription", "compensation_spec": {"name": "restore_subscription", "connector": "account_admin", "operation": "restore_subscription", "input_schema": {"type": "object"}}},
+    {"name": "restore_subscription", "connector": "account_admin", "operation": "restore_subscription", "input_schema": {"type": "object", "required": ["entity_id"], "properties": {"entity_id": {}}}},
+    {"name": "human_review", "connector": "system", "operation": "human_review", "input_schema": {"type": "object", "properties": {"entity_id": {}, "reason": {"type": "string"}}}},
+    {"name": "noop", "connector": "system", "operation": "noop", "input_schema": {"type": "object"}}
+  ],
+  "policies": [
+    {"name": "sales_identity", "expression": "entity_id is not None", "message": "A verified entity is required."},
+    {"name": "support_entitlement", "expression": "entity_id is not None", "message": "A customer entity is required."},
+    {"name": "replacement_risk", "expression": "entity_id is not None and risk_score < 0.8 and fraud_score < 0.72", "message": "Replacement requires low fraud and risk scores."},
+    {"name": "credit_limit", "expression": "entity_id is not None and amount is not None and amount <= credit_limit", "message": "Credit exceeds the configured limit."},
+    {"name": "invoice_evidence", "expression": "entity_id is not None", "message": "Invoice evidence requires an entity."},
+    {"name": "contract_activation", "expression": "entity_id is not None and contract_signed and identity_verified and fraud_score < 0.72", "message": "Provisioning requires signed contract and verified identity."},
+    {"name": "payment_retry", "expression": "entity_id is not None and fraud_score < 0.72", "message": "Payment retry blocked by fraud policy."},
+    {"name": "identity_merge", "expression": "entity_id is not None and identity_verified", "message": "Identity merge requires verification."}
+  ],
+  "knowledge_libraries": ["enterprise-policies"],
+  "script": [],
+  "permissions": {"execute_roles": ["operator", "builder", "admin"], "deploy_roles": ["builder", "admin"]},
+  "settings": {"minimum_action_confidence": 0.45, "max_events": 18, "deterministic_replay": true, "llm_required": false}
+}

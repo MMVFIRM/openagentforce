@@ -1,0 +1,30 @@
+{
+  "name": "Recovery Specialist",
+  "version": "0.2.0",
+  "engine": "script",
+  "description": "Deterministic compensating-action specialist.",
+  "variables": [
+    {"name": "failure_reason", "type": "string", "default": "unknown"},
+    {"name": "fraud_score", "type": "number", "default": 0.0}
+  ],
+  "subagents": [{"name": "recovery", "actions": ["retry_payment", "human_review", "hold"], "policies": ["payment_retry"]}],
+  "actions": [
+    {"name": "retry_payment", "connector": "payments", "operation": "retry_payment", "input_schema": {"type": "object", "required": ["entity_id"], "properties": {"entity_id": {}}}, "policies": ["payment_retry"]},
+    {"name": "human_review", "connector": "system", "operation": "human_review", "input_schema": {"type": "object", "properties": {"entity_id": {}, "reason": {"type": "string"}}}},
+    {"name": "hold", "connector": "system", "operation": "hold", "input_schema": {"type": "object", "properties": {"entity_id": {}, "reason": {"type": "string"}}}}
+  ],
+  "policies": [{"name": "payment_retry", "expression": "entity_id is not None and fraud_score < 0.72", "message": "Payment recovery blocked by policy."}],
+  "knowledge_libraries": ["enterprise-policies"],
+  "script": [
+    {"retrieve": {"library": "enterprise-policies", "query": "operation", "limit": 3, "into": "evidence"}},
+    {"if": {"condition": "failure_reason == 'payment'", "then": [
+      {"require": {"policy": "payment_retry"}},
+      {"action": {"name": "retry_payment", "arguments": {"entity_id": {"$expr": "entity_id"}}, "into": "action_result"}}
+    ], "else": [
+      {"action": {"name": "human_review", "arguments": {"entity_id": {"$expr": "entity_id"}, "reason": "Unclassified recovery request"}, "into": "action_result"}}
+    ]}},
+    {"stop": {"status": "completed", "output": {"$expr": "action_result"}}}
+  ],
+  "permissions": {"execute_roles": ["operator", "builder", "admin"]},
+  "settings": {"llm_required": false}
+}

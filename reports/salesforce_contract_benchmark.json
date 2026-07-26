@@ -1,0 +1,72 @@
+{
+  "all_passed": true,
+  "api_version": "67.0",
+  "benchmark": "stateful Salesforce API contract harness; not a live Salesforce latency benchmark",
+  "checks": [
+    {
+      "name": "global_describe",
+      "passed": true
+    },
+    {
+      "name": "sync_Account",
+      "passed": true
+    },
+    {
+      "name": "sync_Contact",
+      "passed": true
+    },
+    {
+      "name": "sync_Opportunity",
+      "passed": true
+    },
+    {
+      "name": "sync_Case",
+      "passed": true
+    },
+    {
+      "name": "sync_User",
+      "passed": true
+    },
+    {
+      "name": "crud_create_250",
+      "passed": true
+    },
+    {
+      "name": "crud_update_100",
+      "passed": true
+    },
+    {
+      "name": "external_id_upsert_100",
+      "passed": true
+    },
+    {
+      "name": "composite_20",
+      "passed": true
+    },
+    {
+      "name": "schema_rejections",
+      "passed": true
+    },
+    {
+      "name": "graph_root_cause",
+      "passed": true
+    }
+  ],
+  "elapsed_seconds": 2.2226162899969495,
+  "graph": {
+    "changes": 100,
+    "edges": 5,
+    "nodes": 5
+  },
+  "operations": {
+    "cdc_events": 100,
+    "composite_calls": 20,
+    "creates": 250,
+    "queen_inferences": 50,
+    "updates": 100,
+    "upserts": 100
+  },
+  "passed": 12,
+  "queen_inferences_per_second": 37.46069462834732,
+  "total": 12
+}

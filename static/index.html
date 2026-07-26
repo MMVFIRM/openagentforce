@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenAgentForce v0.5.1 — Salesforce Native</title><link rel="stylesheet" href="/static/styles.css"></head>
+<body><main>
+<header><div><p class="eyebrow">COGNITIVE AGENT PLATFORM · GRAPH COGNITIVE FABRIC</p><h1>OpenAgentForce</h1><p>Salesforce-native agents, graph intelligence, deterministic execution, and an optional assistant named Heisenberg.</p></div><span class="badge">v0.5.1</span></header>
+<section class="card auth"><label>OpenAgentForce API key<input id="key" type="password" autocomplete="off" placeholder="X-API-Key"></label><label>Environment<select id="env"><option>sandbox</option><option>production</option></select></label><button id="status">Load platform</button><a class="button-link" href="/setup">Setup wizard</a></section>
+<div class="grid">
+<section class="card"><h2>Platform status</h2><pre id="out">Enter an API key and load the platform.</pre></section>
+<section class="card"><h2>Salesforce connections</h2><div class="row"><button id="connections">List connections</button><button id="objects">Discover objects</button></div><label>Connector<input id="connector" value="salesforce-main"></label><pre id="sfout">No connection loaded.</pre></section>
+<section class="card"><h2>Schema explorer</h2><label>Object API name<input id="object" value="Account"></label><div class="row"><button id="describe">Describe</button><button id="sync">Sync to graph</button></div><pre id="schemaout">Select an object.</pre></section>
+<section class="card"><h2>Graph cognition</h2><label>Target node<input id="node" value="sf:Account:001A"></label><div class="row"><button id="impact">Impact radius</button><button id="queen">Queen analysis</button></div><pre id="graphout">Sync records before analysis.</pre></section>
+</div>
+
+<section class="card"><h2>Heisenberg — optional LLM assistant</h2><div class="grid assistant-grid"><label>LLM provider<input id="provider" value="primary-llm"></label><label>Salesforce connector<input id="assistantConnector" value="salesforce-main"></label></div><label>Request<textarea id="assistantPrompt">Find the newest open Cases, use Salesforce data as evidence, and summarize what needs attention.</textarea></label><div class="row"><label class="check"><input id="assistantExecute" type="checkbox"> Permit validated writes</label><label>Idempotency key<input id="assistantIdem" placeholder="Required for writes"></label><button id="assistantRun">Run</button></div><pre id="assistantOut">OpenAgentForce works without an LLM. Configure a provider to activate Heisenberg.</pre></section>
+<section class="card"><h2>Execution guarantees</h2><div class="features"><span>Metadata-discovered objects</span><span>Field-level validation</span><span>Client idempotency</span><span>Unknown outcomes preserved</span><span>CDC replay cursors</span><span>Hermetic audit traces</span><span>Tenant/environment isolation</span><span>LLM optional and governed</span></div></section>
+</main><script src="/static/app.js"></script></body></html>

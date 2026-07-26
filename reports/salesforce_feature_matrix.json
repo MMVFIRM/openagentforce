@@ -1,0 +1,100 @@
+{
+  "assistant": "Heisenberg",
+  "auth": [
+    "authorization_code_pkce",
+    "jwt_bearer",
+    "refresh_token",
+    "client_credentials",
+    "static_access_token"
+  ],
+  "bulk": [
+    "ingest_create",
+    "ingest_upload",
+    "ingest_close",
+    "ingest_status",
+    "ingest_results",
+    "query_create",
+    "query_status",
+    "query_results"
+  ],
+  "data": [
+    "structured_query",
+    "query",
+    "queryAll",
+    "SOSL",
+    "get",
+    "create",
+    "update",
+    "delete",
+    "external_id_upsert"
+  ],
+  "events": [
+    "pubsub_subscribe",
+    "get_schema",
+    "get_topic",
+    "avro_decode",
+    "cdc_compound_bitmaps",
+    "replay_cursors"
+  ],
+  "governance": [
+    "schema_validation",
+    "provider_allowlists",
+    "idempotency",
+    "pre_dispatch_persistence",
+    "unknown_outcome",
+    "reconciliation",
+    "compensation",
+    "audit",
+    "environment_scope"
+  ],
+  "graph": [
+    "lookup_edges",
+    "master_detail_edges",
+    "paths",
+    "impact_radius",
+    "change_ledger",
+    "deterministic_root_causes",
+    "queen_analysis"
+  ],
+  "live_org_validated": false,
+  "llm": {
+    "live_provider_validated": false,
+    "providers": [
+      "openai_responses",
+      "anthropic_messages",
+      "azure_openai",
+      "ollama",
+      "openai_compatible"
+    ],
+    "required": false,
+    "tools": [
+      "salesforce_describe",
+      "salesforce_get",
+      "salesforce_structured_query",
+      "graph_root_causes",
+      "graph_impact",
+      "knowledge_search",
+      "agent_discovery",
+      "agent_delegation",
+      "salesforce_write_preview",
+      "salesforce_write_execute"
+    ]
+  },
+  "metadata": [
+    "versions",
+    "limits",
+    "describe_global",
+    "describe_sobject",
+    "json_schema",
+    "field_level_validation"
+  ],
+  "product": "OpenAgentForce",
+  "queen_production_calibrated": false,
+  "release": "0.5.1",
+  "salesforce_api_version": "67.0",
+  "transaction": [
+    "composite",
+    "composite_graph",
+    "sobject_collections"
+  ]
+}

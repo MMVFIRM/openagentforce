@@ -1,0 +1,17 @@
+{
+  "name": "Operations Orchestrator",
+  "version": "0.2.0",
+  "engine": "script",
+  "description": "Headless multi-agent orchestrator that delegates recovery work.",
+  "variables": [{"name": "failure_reason", "type": "string", "default": "unknown"}],
+  "subagents": [{"name": "orchestration", "actions": [], "policies": []}],
+  "actions": [],
+  "policies": [],
+  "knowledge_libraries": [],
+  "script": [
+    {"delegate": {"agent": "Recovery Specialist", "inputs": {"operation": {"$expr": "operation"}, "entity_id": {"$expr": "entity_id"}, "failure_reason": {"$expr": "failure_reason"}}, "into": "recovery_result"}},
+    {"stop": {"status": "completed", "output": {"$expr": "recovery_result"}}}
+  ],
+  "permissions": {"execute_roles": ["operator", "builder", "admin"]},
+  "settings": {"llm_required": false}
+}

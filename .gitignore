@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+.cap-admin-key
+build/
+dist/
+*.egg-info/
+data/
+reports/*.pt
